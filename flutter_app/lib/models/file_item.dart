@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-enum FileUploadStatus { queued, uploading, processing, processed, failed }
+enum FileUploadStatus { queued, extracting, processing, processed, failed }
 
 class FileItem {
   FileItem({
@@ -8,10 +8,12 @@ class FileItem {
     required this.bytes,
     this.status = FileUploadStatus.queued,
     this.errorMessage,
+    this.chunksCreated,
   });
 
   final String name;
   final Uint8List bytes;
   FileUploadStatus status;
   String? errorMessage;
+  int? chunksCreated;
 }

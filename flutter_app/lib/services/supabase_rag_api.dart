@@ -4,6 +4,7 @@ import '../models/ask_response.dart';
 import '../models/file_item.dart';
 import '../models/process_result.dart';
 import 'rag_api.dart';
+import 'text_extractor.dart';
 
 class RagApiException implements Exception {
   RagApiException(this.message);
@@ -18,8 +19,6 @@ class SupabaseRagApi implements RagApi {
   SupabaseRagApi(this._client);
 
   final SupabaseClient _client;
-
-  static const _uploadsBucket = 'uploads';
 
   @override
   Future<AskResponse> ask(String question) async {
@@ -37,20 +36,17 @@ class SupabaseRagApi implements RagApi {
 
   @override
   Future<ProcessResult> processFile(FileItem file) async {
-    final storagePath =
-        '${DateTime.now().microsecondsSinceEpoch}-${file.name}';
+    final String content;
     try {
-      await _client.storage
-          .from(_uploadsBucket)
-          .uploadBinary(storagePath, file.bytes);
-    } catch (e) {
-      throw RagApiException('Upload to storage failed: $e');
+      content = await extractText(file.bytes, file.name);
+    } on TextExtractionException catch (e) {
+      throw RagApiException(e.message);
     }
     final response = await _client.functions.invoke(
       'process-file',
       body: {
-        'fileName': file.name,
-        'storagePath': storagePath,
+        'content': content,
+        'file_name': file.name,
       },
     );
     if (response.status >= 400 || response.data == null) {

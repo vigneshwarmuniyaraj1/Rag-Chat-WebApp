@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/file_item.dart';
-import '../services/mock_rag_api.dart';
 import '../services/rag_api.dart';
 
 class UploadStore extends ChangeNotifier {
@@ -22,11 +21,9 @@ class UploadStore extends ChangeNotifier {
 
   bool get isBusy => _files.any(
         (f) =>
-            f.status == FileUploadStatus.uploading ||
+            f.status == FileUploadStatus.extracting ||
             f.status == FileUploadStatus.processing,
       );
-
-  bool get supportsMockFailureToggle => _api is MockRagApi;
 
   void addFiles(List<FileItem> newFiles) {
     for (final file in newFiles) {
@@ -40,14 +37,15 @@ class UploadStore extends ChangeNotifier {
   }
 
   Future<void> _processOne(FileItem file) async {
-    file.status = FileUploadStatus.uploading;
+    file.status = FileUploadStatus.extracting;
     notifyListeners();
     await Future.delayed(const Duration(milliseconds: 350));
     file.status = FileUploadStatus.processing;
     notifyListeners();
     try {
-      await _api.processFile(file);
+      final result = await _api.processFile(file);
       file.status = FileUploadStatus.processed;
+      file.chunksCreated = result.chunksCreated;
       file.errorMessage = null;
     } catch (e) {
       file.status = FileUploadStatus.failed;
@@ -64,12 +62,5 @@ class UploadStore extends ChangeNotifier {
   void clear() {
     _files.clear();
     notifyListeners();
-  }
-
-  void setMockForceFail(bool value) {
-    final api = _api;
-    if (api is MockRagApi) {
-      api.forceFail = value;
-    }
   }
 }

@@ -4,6 +4,7 @@ class ProcessResult {
   final int chunksCreated;
 
   factory ProcessResult.fromJson(Map<String, dynamic> json) {
-    return ProcessResult(chunksCreated: (json['chunksCreated'] as int?) ?? 0);
+    final stored = json['stored'] ?? json['chunksCreated'];
+    return ProcessResult(chunksCreated: stored is int ? stored : 0);
   }
 }

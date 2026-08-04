@@ -12,14 +12,14 @@ class FileTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final bool busy = file.status == FileUploadStatus.uploading ||
+    final bool busy = file.status == FileUploadStatus.extracting ||
         file.status == FileUploadStatus.processing;
 
     final Widget status;
     switch (file.status) {
       case FileUploadStatus.queued:
         status = const Icon(Icons.schedule, color: Colors.grey);
-      case FileUploadStatus.uploading:
+      case FileUploadStatus.extracting:
       case FileUploadStatus.processing:
         status = const SizedBox(
           width: 20,
@@ -34,9 +34,11 @@ class FileTile extends StatelessWidget {
 
     final String statusText = switch (file.status) {
       FileUploadStatus.queued => 'Queued',
-      FileUploadStatus.uploading => 'Uploading…',
+      FileUploadStatus.extracting => 'Extracting text…',
       FileUploadStatus.processing => 'Processing…',
-      FileUploadStatus.processed => 'Processed',
+      FileUploadStatus.processed => file.chunksCreated != null
+          ? 'Processed (${file.chunksCreated} chunks)'
+          : 'Processed',
       FileUploadStatus.failed => 'Failed',
     };
 

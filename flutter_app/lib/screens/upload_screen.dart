@@ -15,8 +15,6 @@ class UploadScreen extends StatefulWidget {
 }
 
 class _UploadScreenState extends State<UploadScreen> {
-  bool _mockFail = false;
-
   Future<void> _pickFiles() async {
     final store = widget.store;
     if (store.isFull) {
@@ -118,18 +116,6 @@ class _UploadScreenState extends State<UploadScreen> {
                         },
                       ),
               ),
-              if (store.supportsMockFailureToggle) ...[
-                const Divider(),
-                SwitchListTile(
-                  title: const Text('Simulate upload failure (mock)'),
-                  subtitle: const Text('Debug toggle to exercise the error UI'),
-                  value: _mockFail,
-                  onChanged: (value) {
-                    setState(() => _mockFail = value);
-                    store.setMockForceFail(value);
-                  },
-                ),
-              ],
             ],
           ),
         );
