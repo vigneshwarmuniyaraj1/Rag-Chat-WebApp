@@ -7,6 +7,15 @@
 .buildlog/
 .history
 
+# Secrets: never commit real credentials or local env files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Local docs / binaries
+*.pdf
+
 
 
 # Flutter repo-specific

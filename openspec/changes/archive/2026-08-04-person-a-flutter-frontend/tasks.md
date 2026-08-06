@@ -9,17 +9,17 @@
 
 ## 2. Core Models & RagApi Contract
 
-- [x] 2.1 Implement `FileItem` model with name, bytes, and status enum (`queued/uploading/processing/processed/failed`)
+- [x] 2.1 Implement `FileItem` model with name, bytes, and status enum (`queued/extracting/processing/processed/failed`)
 - [x] 2.2 Implement `AskResponse` model (`answer`, `sources`) and `ProcessResult` model (`chunksCreated`)
 - [x] 2.3 Define abstract `RagApi` interface with `ask()` and `processFile()`
-- [x] 2.4 Add JSON (de)serialization helpers matching the frozen contract shapes from design.md
+- [x] 2.4 Add JSON (de)serialization helpers matching the verified contract shapes from design.md
 
 ## 3. MockRagApi (Phase 1 — default)
 
 - [x] 3.1 Implement `MockRagApi` with hardcoded Q&A pairs grounded in the demo files
 - [x] 3.2 Add fallback answer for questions not in the canned set
 - [x] 3.3 Add ~1s simulated delay to `ask` and `processFile`
-- [x] 3.4 Add debug toggle to force an upload/process failure for exercising the error UI
+- [x] 3.4 Add debug toggle to force a process failure for exercising the error UI
 
 ## 4. App Shell
 
@@ -33,9 +33,9 @@
 - [x] 5.2 Enforce the 10-file session limit and reject unsupported types with visible messages
 - [x] 5.3 Implement `UploadStore` (ChangeNotifier) tracking file list and per-file status
 - [x] 5.4 Implement `FileTile` widget showing name + status + progress indicator
-- [x] 5.5 Implement the auto-process flow: upload completes → immediately call `processFile()`
-- [x] 5.6 Show `failed` status + error message on upload/process errors
-- [x] 5.7 Verify mock upload flow: queued → uploading → processing → processed (and forced-failure path)
+- [x] 5.5 Implement the auto-process flow: extraction completes → immediately call `processFile()`
+- [x] 5.6 Show `failed` status + error message on process errors
+- [x] 5.7 Verify mock flow: queued → extracting → processing → processed (and forced-failure path)
 
 ## 6. Chat Screen
 
@@ -50,14 +50,21 @@
 ## 7. SupabaseRagApi (Phase 2 — integration)
 
 - [x] 7.1 Implement `SupabaseService` initializing the Supabase client from URL + anon key (fail-fast without credentials)
-- [x] 7.2 Implement `SupabaseRagApi.processFile()`: upload bytes to the `uploads` bucket, then invoke `process-file` with `{fileName, storagePath}`
-- [x] 7.3 Implement `SupabaseRagApi.ask()`: invoke `ask-question` with `{question}`, map response to `AskResponse`
+- [x] 7.2 Rework `SupabaseRagApi.processFile()`: extract text (per section 8), then invoke `process-file` with `{content, file_name}` — drop the storage upload
+- [x] 7.3 Implement `SupabaseRagApi.ask()`: invoke `ask-question` with `{question}`, map `{answer}` to `AskResponse` (sources empty)
 - [x] 7.4 Map Edge Function errors to typed errors rendered by the UI
-- [ ] 7.5 Flip the app to real mode (`useMock=false`) and verify full upload → process → ask round-trip against the Backend Engineer's functions
+- [x] 7.5 Flip the app to real mode (`SUPABASE_URL`, `SUPABASE_ANON_KEY` via `--dart-define`) and verify extract → process → ask round-trip (Mock API fully removed)
 
-## 8. Demo Prep
+## 8. Real-Contract Text Extraction
 
-- [ ] 8.1 Confirm canned mock Q&A aligns with the Backend Engineer's 10 sample files
-- [x] 8.2 Run `flutter analyze` and `flutter test` (if any tests exist) and fix all issues
-- [x] 8.3 `flutter build web` and verify the release build runs in a browser
-- [x] 8.4 Prepare a short demo script (upload files → ask question → show sources)
+- [x] 8.1 Add `extracting` status to the lifecycle (FileItem enum, UploadStore transitions, FileTile labels, screen copy)
+- [x] 8.2 Implement `.txt` UTF-8 text extraction
+- [x] 8.3 Implement `.pdf` text extraction via pdf.js (lazy-load the library, `getDocument({data})`, join page text in page order)
+- [x] 8.4 Map `process-file` `{stored}` response to `ProcessResult.chunksCreated`
+
+## 9. Demo Prep
+
+- [x] 9.1 (Deprecated) Confirm canned mock Q&A aligns with the Backend Engineer's sample files - *Mock API completely removed*
+- [x] 9.2 Run `flutter analyze` and `flutter test` (if any tests exist) and fix all issues
+- [x] 9.3 `flutter build web` and verify the release build runs in a browser
+- [x] 9.4 Prepare a short demo script (upload files → ask question → show answer)

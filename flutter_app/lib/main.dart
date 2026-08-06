@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:rag_chat_webapp/services/rag_api.dart';
 
 import 'change_notifiers/upload_store.dart';
 import 'screens/home_screen.dart';
-import 'services/mock_rag_api.dart';
-import 'services/rag_api.dart';
 import 'services/supabase_rag_api.dart';
 import 'services/supabase_service.dart';
 
-const bool useMock = bool.fromEnvironment('USE_MOCK', defaultValue: true);
-const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  RagApi api;
-  if (useMock) {
-    api = MockRagApi();
-  } else {
-    SupabaseService.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
-    api = SupabaseRagApi(SupabaseService.client);
-  }
-
-  runApp(RagChatApp(api: api));
+  await dotenv.load(fileName: ".env");
+  
+  final supabaseUrl = dotenv.env['SUPABASE_URL']!;
+  final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY']!;
+  
+  SupabaseService.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
+  runApp(RagChatApp(api: SupabaseRagApi(SupabaseService.client)));
 }
 
 class RagChatApp extends StatelessWidget {
@@ -33,7 +27,7 @@ class RagChatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-
+      debugShowCheckedModeBanner: false,
       title: 'RAG Chat WebApp',
       theme: ThemeData(
         colorSchemeSeed: Colors.indigo,

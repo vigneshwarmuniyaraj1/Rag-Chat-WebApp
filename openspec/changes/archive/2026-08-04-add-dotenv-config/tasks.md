@@ -1,0 +1,5 @@
+- [x] 1.1 Add `flutter_dotenv` to `pubspec.yaml`
+- [x] 1.2 Initialize `dotenv` in `main.dart` and load `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+- [x] 1.3 Add `.env` to `.gitignore`
+- [x] 1.4 Create `.env` file with credentials
+- [x] 1.5 Fix PDF.js import URL in `text_extractor_web.dart` to use `4.0.379/build/pdf.min.mjs`

@@ -21,15 +21,19 @@ The system SHALL provide a `MockRagApi` that returns hardcoded responses with a 
 - **THEN** a successful `ProcessResult` is returned, unless the debug failure toggle is active
 
 ### Requirement: SupabaseRagApi implementation
-The system SHALL provide a `SupabaseRagApi` that calls the Backend Engineer's Supabase Storage and Edge Functions using the `supabase_flutter` SDK. It SHALL use the anon key only and SHALL match the frozen JSON contract.
+The system SHALL provide a `SupabaseRagApi` that extracts text from files and calls the Backend Engineer's Edge Functions using the `supabase_flutter` SDK. It SHALL use the anon key only and SHALL match the verified JSON contract.
 
 #### Scenario: Process file via Edge Function
 - **WHEN** `processFile` is called on `SupabaseRagApi`
-- **THEN** the file is uploaded to the `uploads` bucket and the `process-file` Edge Function is invoked with `{fileName, storagePath}`
+- **THEN** the file's text is extracted and the `process-file` Edge Function is invoked with `{content, file_name}`
+
+#### Scenario: Process result mapping
+- **WHEN** `process-file` returns `{stored: n}`
+- **THEN** `n` is mapped to the processed chunk count on `ProcessResult`
 
 #### Scenario: Ask question via Edge Function
 - **WHEN** `ask` is called on `SupabaseRagApi`
-- **THEN** the `ask-question` Edge Function is invoked with `{question}` and its `{answer, sources}` response is mapped to `AskResponse`
+- **THEN** the `ask-question` Edge Function is invoked with `{question}` and its `{answer}` response is mapped to `AskResponse` (sources remain empty)
 
 #### Scenario: Edge Function error
 - **WHEN** an Edge Function call fails or returns an error status
