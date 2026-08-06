@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../change_notifiers/upload_store.dart';
-import '../services/rag_api.dart';
-import 'chat_screen.dart';
-import 'upload_screen.dart';
+import 'package:rag_chat_webapp/data/api/rag_api.dart';
+import 'package:rag_chat_webapp/screens/chat_screen.dart';
+import 'package:rag_chat_webapp/screens/upload_screen.dart';
+import 'package:rag_chat_webapp/state/upload_store.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.api, required this.store});

@@ -1,10 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../models/ask_response.dart';
-import '../models/file_item.dart';
-import '../models/process_result.dart';
-import 'rag_api.dart';
-import 'text_extractor.dart';
+import 'package:rag_chat_webapp/data/api/rag_api.dart';
+import 'package:rag_chat_webapp/data/models/ask_response.dart';
+import 'package:rag_chat_webapp/data/models/file_item.dart';
+import 'package:rag_chat_webapp/data/models/process_result.dart';
+import 'package:rag_chat_webapp/data/text_extraction/text_extractor.dart';
 
 class RagApiException implements Exception {
   RagApiException(this.message);

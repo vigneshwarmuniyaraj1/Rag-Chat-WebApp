@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../models/file_item.dart';
-import '../services/rag_api.dart';
+import 'package:rag_chat_webapp/data/api/rag_api.dart';
+import 'package:rag_chat_webapp/data/models/file_item.dart';
 
 class UploadStore extends ChangeNotifier {
   UploadStore(this._api);

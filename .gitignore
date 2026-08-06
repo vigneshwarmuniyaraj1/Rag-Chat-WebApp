@@ -130,6 +130,4 @@ app.*.symbols
 .env
 .env.local
 *.env
-supabase/.temp/
-
-supabase/.temp/
+backend/.temp/

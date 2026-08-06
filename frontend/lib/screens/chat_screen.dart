@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../models/chat_message.dart';
-import '../services/rag_api.dart';
-import '../widgets/message_bubble.dart';
+import 'package:rag_chat_webapp/data/api/rag_api.dart';
+import 'package:rag_chat_webapp/data/models/chat_message.dart';
+import 'package:rag_chat_webapp/widgets/message_bubble.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key, required this.api});

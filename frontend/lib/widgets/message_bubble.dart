@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/chat_message.dart';
+import 'package:rag_chat_webapp/data/models/chat_message.dart';
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({super.key, required this.message});

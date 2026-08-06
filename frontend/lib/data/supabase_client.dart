@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class SupabaseService {
-  SupabaseService._();
+class SupabaseClientProvider {
+  SupabaseClientProvider._();
 
   static SupabaseClient? _client;
 
