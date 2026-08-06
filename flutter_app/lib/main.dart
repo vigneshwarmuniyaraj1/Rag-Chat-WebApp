@@ -27,7 +27,7 @@ class RagChatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-
+      debugShowCheckedModeBanner: false,
       title: 'RAG Chat WebApp',
       theme: ThemeData(
         colorSchemeSeed: Colors.indigo,
