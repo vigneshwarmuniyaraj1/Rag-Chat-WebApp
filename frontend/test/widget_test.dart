@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rag_chat_webapp/main.dart';
-import 'package:rag_chat_webapp/models/ask_response.dart';
-import 'package:rag_chat_webapp/models/file_item.dart';
-import 'package:rag_chat_webapp/models/process_result.dart';
-import 'package:rag_chat_webapp/services/rag_api.dart';
+import 'package:rag_chat_webapp/app.dart';
+import 'package:rag_chat_webapp/data/api/rag_api.dart';
+import 'package:rag_chat_webapp/data/models/ask_response.dart';
+import 'package:rag_chat_webapp/data/models/file_item.dart';
+import 'package:rag_chat_webapp/data/models/process_result.dart';
 
 class _FakeRagApi implements RagApi {
   @override

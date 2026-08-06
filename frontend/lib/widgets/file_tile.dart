@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/file_item.dart';
+import 'package:rag_chat_webapp/data/models/file_item.dart';
 
 class FileTile extends StatelessWidget {
   const FileTile({super.key, required this.file, required this.onRemove});

@@ -1,9 +1,9 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../change_notifiers/upload_store.dart';
-import '../models/file_item.dart';
-import '../widgets/file_tile.dart';
+import 'package:rag_chat_webapp/data/models/file_item.dart';
+import 'package:rag_chat_webapp/state/upload_store.dart';
+import 'package:rag_chat_webapp/widgets/file_tile.dart';
 
 class UploadScreen extends StatefulWidget {
   const UploadScreen({super.key, required this.store});
